@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Settings — Todo Pro</title>
+	<link rel="stylesheet" href="../css/styles.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<h1 class="brand"><span class="brand-mark">✓</span><span>Todo Pro</span></h1>
+			<nav class="nav">
+				<a href="../index.html" class="nav-link">Tasks</a>
+				<a href="stats.html" class="nav-link">Stats</a>
+				<a href="settings.html" class="nav-link is-active">Settings</a>
+				<a href="about.html" class="nav-link">About</a>
+			</nav>
+			<div class="actions">
+				<button id="themeToggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+			</div>
+		</div>
+	</header>
+	<main class="container" style="padding: 24px 0 36px; max-width: 760px;">
+		<h2>Settings</h2>
+		<div class="panel">
+			<div class="panel-title">Appearance</div>
+			<div style="display:flex; gap:10px; align-items:center;">
+				<button id="toggleTheme" class="btn">Toggle Theme</button>
+				<div class="muted" id="themeStatus"></div>
+			</div>
+		</div>
+		<div class="panel">
+			<div class="panel-title">Data</div>
+			<p class="muted">All tasks are stored locally in this browser.</p>
+			<button id="exportBtn" class="btn">Export JSON</button>
+			<button id="importBtn" class="btn">Import JSON</button>
+			<input id="importFile" type="file" accept="application/json" hidden>
+			<button id="resetBtn" class="btn btn-ghost danger">Reset All Data</button>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div></div>
+			<div class="muted">Local first • Built with HTML, CSS, JS</div>
+		</div>
+	</footer>
+	<script>
+		(function(){
+			const html = document.documentElement; const theme = localStorage.getItem('todo-pro-theme')||'light'; html.setAttribute('data-theme', theme);
+			document.getElementById('themeToggle').addEventListener('click', function(){ const curr=html.getAttribute('data-theme')||'light'; const next=curr==='light'?'dark':'light'; html.setAttribute('data-theme', next); localStorage.setItem('todo-pro-theme', next); updateStatus(); });
+			document.getElementById('toggleTheme').addEventListener('click', function(){ const curr=html.getAttribute('data-theme')||'light'; const next=curr==='light'?'dark':'light'; html.setAttribute('data-theme', next); localStorage.setItem('todo-pro-theme', next); updateStatus(); });
+			function updateStatus(){ document.getElementById('themeStatus').textContent = 'Theme: ' + (html.getAttribute('data-theme')||'light'); }
+			updateStatus();
+
+			// export
+			document.getElementById('exportBtn').addEventListener('click', function(){
+				const data = localStorage.getItem('todo-pro-tasks') || '[]';
+				const blob = new Blob([data], { type: 'application/json' });
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement('a'); a.href = url; a.download = 'todo-pro-export.json'; a.click(); URL.revokeObjectURL(url);
+			});
+			// import
+			const importFile = document.getElementById('importFile');
+			document.getElementById('importBtn').addEventListener('click', ()=> importFile.click());
+			importFile.addEventListener('change', async ()=>{
+				const file = importFile.files[0]; if (!file) return;
+				const text = await file.text();
+				try { JSON.parse(text); localStorage.setItem('todo-pro-tasks', text); alert('Imported successfully. Open Tasks to view.'); }
+				catch { alert('Invalid JSON'); }
+				importFile.value = '';
+			});
+			// reset
+			document.getElementById('resetBtn').addEventListener('click', function(){
+				if (!confirm('This will remove all tasks. Continue?')) return;
+				localStorage.removeItem('todo-pro-tasks'); alert('All tasks cleared.');
+			});
+		})();
+	</script>
+</body>
+</html>

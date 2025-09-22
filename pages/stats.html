@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Stats — Todo Pro</title>
+	<link rel="stylesheet" href="../css/styles.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<h1 class="brand"><span class="brand-mark">✓</span><span>Todo Pro</span></h1>
+			<nav class="nav">
+				<a href="../index.html" class="nav-link">Tasks</a>
+				<a href="stats.html" class="nav-link is-active">Stats</a>
+				<a href="settings.html" class="nav-link">Settings</a>
+				<a href="about.html" class="nav-link">About</a>
+			</nav>
+			<div class="actions">
+				<button id="themeToggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+			</div>
+		</div>
+	</header>
+	<main class="container" style="padding: 24px 0 36px; max-width: 900px;">
+		<h2>Stats</h2>
+		<div id="stats" class="panel"></div>
+	</main>
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div></div>
+			<div class="muted">Local first • Built with HTML, CSS, JS</div>
+		</div>
+	</footer>
+	<script>
+		(function(){
+			const html = document.documentElement; const theme = localStorage.getItem('todo-pro-theme')||'light'; html.setAttribute('data-theme', theme);
+			document.getElementById('themeToggle').addEventListener('click', function(){ const curr=html.getAttribute('data-theme')||'light'; const next=curr==='light'?'dark':'light'; html.setAttribute('data-theme', next); localStorage.setItem('todo-pro-theme', next); });
+			const el = document.getElementById('stats');
+			const tasks = JSON.parse(localStorage.getItem('todo-pro-tasks')||'[]');
+			const total = tasks.length;
+			const completed = tasks.filter(t=>t.completed).length;
+			const active = total - completed;
+			const today = tasks.filter(t=>t.due && t.due === new Date().toISOString().slice(0,10)).length;
+			const overdue = tasks.filter(t=>t.due && t.due < new Date().toISOString().slice(0,10) && !t.completed).length;
+			const byPri = [1,2,3].map(p => tasks.filter(t=>t.priority===p).length);
+			el.innerHTML = `
+				<div style="display:grid; gap:12px; grid-template-columns: repeat(auto-fit,minmax(180px,1fr));">
+					<div class="panel"><div class="panel-title">Total</div><div style="font-size:32px; font-weight:800;">${total}</div></div>
+					<div class="panel"><div class="panel-title">Completed</div><div style="font-size:32px; font-weight:800;">${completed}</div></div>
+					<div class="panel"><div class="panel-title">Active</div><div style="font-size:32px; font-weight:800;">${active}</div></div>
+					<div class="panel"><div class="panel-title">Due Today</div><div style="font-size:32px; font-weight:800;">${today}</div></div>
+					<div class="panel"><div class="panel-title">Overdue</div><div style="font-size:32px; font-weight:800;">${overdue}</div></div>
+					<div class="panel"><div class="panel-title">Priority High</div><div style="font-size:32px; font-weight:800;">${byPri[0]}</div></div>
+					<div class="panel"><div class="panel-title">Priority Medium</div><div style="font-size:32px; font-weight:800;">${byPri[1]}</div></div>
+					<div class="panel"><div class="panel-title">Priority Low</div><div style="font-size:32px; font-weight:800;">${byPri[2]}</div></div>
+				</div>`;
+		})();
+	</script>
+</body>
+</html>

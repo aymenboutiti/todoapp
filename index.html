@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Todo Pro — Fast, Clean, Productive</title>
+	<link rel="stylesheet" href="css/styles.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<h1 class="brand">
+				<span class="brand-mark" aria-hidden="true">✓</span>
+				<span>Todo Pro</span>
+			</h1>
+			<nav class="nav">
+				<a href="index.html" class="nav-link is-active">Tasks</a>
+				<a href="pages/stats.html" class="nav-link">Stats</a>
+				<a href="pages/settings.html" class="nav-link">Settings</a>
+				<a href="pages/about.html" class="nav-link">About</a>
+			</nav>
+			<div class="actions">
+				<button id="themeToggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+			</div>
+		</div>
+	</header>
+
+	<main class="container layout">
+		<aside class="sidebar" aria-label="Filters">
+			<div class="panel">
+				<h2 class="panel-title">Filters</h2>
+				<ul class="filter-list" id="filterList" role="tablist">
+					<li><button class="chip is-active" data-filter="all" role="tab">All</button></li>
+					<li><button class="chip" data-filter="active" role="tab">Active</button></li>
+					<li><button class="chip" data-filter="completed" role="tab">Completed</button></li>
+					<li><button class="chip" data-filter="today" role="tab">Today</button></li>
+					<li><button class="chip" data-filter="overdue" role="tab">Overdue</button></li>
+				</ul>
+			</div>
+			<div class="panel">
+				<h2 class="panel-title">Priority</h2>
+				<div class="priority-group">
+					<label class="toggle"><input type="checkbox" data-priority="1"> <span class="badge p1">High</span></label>
+					<label class="toggle"><input type="checkbox" data-priority="2"> <span class="badge p2">Med</span></label>
+					<label class="toggle"><input type="checkbox" data-priority="3"> <span class="badge p3">Low</span></label>
+				</div>
+			</div>
+		</aside>
+
+		<section class="content">
+			<div class="toolbar">
+				<form id="addForm" class="add-form" autocomplete="off">
+					<input id="newTitle" class="input" type="text" placeholder="Add a task..." aria-label="Task title" required>
+					<input id="newDue" class="input" type="date" aria-label="Due date">
+					<select id="newPriority" class="select" aria-label="Priority">
+						<option value="2" selected>Priority: Medium</option>
+						<option value="1">Priority: High</option>
+						<option value="3">Priority: Low</option>
+					</select>
+					<button class="btn btn-primary" type="submit">Add</button>
+				</form>
+				<div class="search-area">
+					<input id="searchInput" class="input" type="search" placeholder="Search tasks" aria-label="Search tasks">
+				</div>
+			</div>
+
+			<div class="bulkbar" id="bulkBar" hidden>
+				<div class="bulk-info"><span id="selectedCount">0</span> selected</div>
+				<div class="bulk-actions">
+					<button id="bulkComplete" class="btn btn-ghost">Complete</button>
+					<button id="bulkDelete" class="btn btn-ghost danger">Delete</button>
+					<button id="bulkClear" class="btn btn-ghost">Clear completed</button>
+				</div>
+			</div>
+
+			<ul id="taskList" class="task-list" aria-live="polite"></ul>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div>
+				<strong>Shortcuts</strong>: Enter to add, / to focus search, Ctrl+A to select all.
+			</div>
+			<div class="muted">Data saved locally • No account required</div>
+		</div>
+	</footer>
+
+	<script src="js/app.js"></script>
+</body>
+</html>

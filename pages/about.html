@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>About — Todo Pro</title>
+	<link rel="stylesheet" href="../css/styles.css">
+	<link rel="icon" href="data:,">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<h1 class="brand"><span class="brand-mark">✓</span><span>Todo Pro</span></h1>
+			<nav class="nav">
+				<a href="../index.html" class="nav-link">Tasks</a>
+				<a href="stats.html" class="nav-link">Stats</a>
+				<a href="settings.html" class="nav-link">Settings</a>
+				<a href="about.html" class="nav-link is-active">About</a>
+			</nav>
+			<div class="actions">
+				<button id="themeToggle" class="btn btn-ghost" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+			</div>
+		</div>
+	</header>
+	<main class="container" style="padding: 24px 0 36px; max-width: 760px;">
+		<h2>About</h2>
+		<p>Todo Pro is a fast, clean, and privacy-friendly task manager. Your data is stored locally in your browser — no signup, no tracking.</p>
+		<h3>Main Features</h3>
+		<ul>
+			<li>Quick add, inline edit, completion</li>
+			<li>Filters, search, and priority</li>
+			<li>Due dates and overdue detection</li>
+			<li>Drag & drop reordering</li>
+			<li>Bulk actions</li>
+			<li>Responsive design, light/dark themes</li>
+		</ul>
+	</main>
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div></div>
+			<div class="muted">Local first • Built with HTML, CSS, JS</div>
+		</div>
+	</footer>
+	<script>
+		(function(){
+			const html = document.documentElement; const theme = localStorage.getItem('todo-pro-theme')||'light'; html.setAttribute('data-theme', theme);
+			document.getElementById('themeToggle').addEventListener('click', function(){ const curr=html.getAttribute('data-theme')||'light'; const next=curr==='light'?'dark':'light'; html.setAttribute('data-theme', next); localStorage.setItem('todo-pro-theme', next); });
+		})();
+	</script>
+</body>
+</html>
